@@ -1,6 +1,9 @@
 = The First Asciidoc example: Subtitle
-Lars Vogel(c) 2016 vogella GmbH
-Version 0.2, 17.12.2015
+bytedesk(c) 2019 jackning
+Version 1.1, 2019-01-10
+:doctype: book
+:icons: font
+:source-highlighter: highlightjs
 :sectnums:
 :toc: left
 :toclevels: 4
@@ -9,6 +12,9 @@ Version 0.2, 17.12.2015
 :description: Example AsciiDoc document
 :keywords: AsciiDoc
 :imagesdir: ./img
+:sectlinks:
+:operation-curl-request-title: Example request
+:operation-http-response-title: Example response
 
 This is the optional preamble (an untitled section body). Useful for
 writing simple sectionless documents consisting only of a preamble.

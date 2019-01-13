@@ -1,0 +1,85 @@
+= IM从0到1: 打造银行级企业即时通讯
+bytedesk(c) 2019 jackning
+Version 1.1, 2019-01-10
+:doctype: book
+:icons: font
+:source-highlighter: highlightjs
+:sectnums:
+:toc: left
+:toclevels: 4
+:toc-title: My Content
+:experimental:
+:description: Example AsciiDoc document
+:keywords: AsciiDoc
+:imagesdir: ./img
+:sectlinks:
+:operation-curl-request-title: Example request
+:operation-http-response-title: Example response
+
+从零开始构建一套完整的即使通讯系统
+
+== 写在前面
+
+打造银行级企业即时通讯
+
+== 技术选型
+
+More test
+
+=== XMPP
+
+=== WebSocket
+
+=== Socket.io
+
+=== Stomp
+
+=== MQTT
+
+
+== Web/Html5实现
+
+
+== 安卓端实现
+
+
+== iOS端实现
+
+
+== 服务器端实现
+
+
+=== 分布式集群
+
+==== MySQL/Oracle
+
+==== Redis
+
+==== RabbitMQ/ActiveMQ
+
+
+=== Spring boot
+
+
+=== Spring Cloud
+
+
+== 写在最后
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

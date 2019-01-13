@@ -1,4 +1,4 @@
-= IM从0到1: 打造银行级企业即时通讯
+= IM从0到1: 打造银行级即时通讯
 bytedesk(c) 2019 jackning
 Version 1.1, 2019-01-10
 :doctype: book
@@ -7,24 +7,31 @@ Version 1.1, 2019-01-10
 :sectnums:
 :toc: left
 :toclevels: 4
-:toc-title: My Content
+:toc-title: IM从0到1
 :experimental:
-:description: Example AsciiDoc document
-:keywords: AsciiDoc
+:description: 打造银行级即时通讯系统
+:keywords: 微服务 SpringBoot SpringCloud
 :imagesdir: ./img
 :sectlinks:
 :operation-curl-request-title: Example request
 :operation-http-response-title: Example response
 
-从零开始构建一套完整的即使通讯系统
+从零开始构建一套基于微服务的即使通讯系统
 
 == 写在前面
 
 打造银行级企业即时通讯
 
-== 技术选型
+== 协议选型
 
-More test
+=== 概述
+
+
+* 轮询
+* 短连接
+* 长连接
+* 服务端推送
+
 
 === XMPP
 
@@ -35,6 +42,8 @@ More test
 === Stomp
 
 === MQTT
+
+=== 协议对比图
 
 
 == Web/Html5实现
@@ -50,6 +59,12 @@ More test
 
 
 === 分布式集群
+
+==== 架构设计
+
+==== 负载均衡
+
+nginx+lvs(F5)+dns
 
 ==== MySQL/Oracle
 

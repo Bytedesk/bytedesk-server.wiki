@@ -1,4 +1,4 @@
-= IM从0到1: 打造银行级即时通讯
+= IM从0到1: 打造企业级即时通讯
 bytedesk(c) 2019 jackning
 Version 1.1, 2019-01-10
 :doctype: book
@@ -9,7 +9,7 @@ Version 1.1, 2019-01-10
 :toclevels: 4
 :toc-title: IM从0到1
 :experimental:
-:description: 打造银行级即时通讯系统
+:description: 打造企业级即时通讯系统
 :keywords: 微服务 SpringBoot SpringCloud
 :imagesdir: ./img
 :sectlinks:
@@ -33,6 +33,8 @@ Version 1.1, 2019-01-10
 * 服务端推送
 
 
+=== 自定义通讯协议
+
 === XMPP
 
 === WebSocket
@@ -48,15 +50,30 @@ Version 1.1, 2019-01-10
 
 == Web/Html5实现
 
+* jquery
+* vuejs
 
 == 安卓端实现
 
 
+* 离线消息推送
+
 == iOS端实现
 
 
+* 离线消息推送
+
+== PC客户端实现
+
+. electron
+. windows
+. mac
+
 == 服务器端实现
 
+. sh脚本运行
+. maven库
+. docker服务器
 
 === 分布式集群
 
@@ -79,7 +96,38 @@ nginx+lvs(F5)+dns
 === Spring Cloud
 
 
+== 即时通讯云
+
+
+== 云客服
+
+
 == 写在最后
+
+
+=== 其他
+
+* IM历史演变
+* protobuf
+* 对接公众号/小程序
+* nodejs: 
+. electron
+. vuejs
+* Flutter跨平台
+* 安全加密
+* QQ/微信/钉钉通讯协议
+* 阅后即焚
+* 消息撤回
+* 粉丝/关注/好友/黑名单/备注+标签
+* 群聊:群管理
+* 扫二维码登录
+* 互动白板
+* 实时音视频,发语音
+* 小米/华为/魅族/fcm推送
+* 表情解析
+* 断线重连
+* 会话置顶/标记未读
+* 心跳保活
 
 
 

@@ -132,6 +132,10 @@ nginx+lvs(F5)+dns
 
 . spring cloud config结合携程apollo
 
+
+==== Docker
+
+
 ==== Dubbo
 
 
@@ -175,7 +179,9 @@ nginx+lvs(F5)+dns
 * 单元测试
 * 压力测试
 * 电商演示:产品参数
-* docker
+* kubernetes-k8s
+
+
 
 
 

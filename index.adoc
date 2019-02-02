@@ -80,6 +80,11 @@ Version 1.1, 2019-01-10
 === 协议对比图
 
 
+== netty
+
+
+
+
 == Web/Html5实现
 
 * jquery
@@ -178,6 +183,7 @@ nginx+lvs(F5)+dns
 * 服务器端通过websocket/http与im服务器交互
 * 单元测试
 * 压力测试
+. JMeter
 * 电商演示:产品参数
 * kubernetes-k8s
 
@@ -186,9 +192,9 @@ nginx+lvs(F5)+dns
 
 
 
-引用:
-1. java web高级编程
-
+== 引用:
+* java web高级编程
+* jmeter:https://dzone.com/articles/5-ways-to-load-test-popular-chat-plugins-with-jmet
 
 
 

@@ -186,7 +186,7 @@ nginx+lvs(F5)+dns
 . JMeter
 * 电商演示:产品参数
 * kubernetes-k8s
-
+* publish-subscribe/pubsub
 
 
 

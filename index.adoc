@@ -85,22 +85,30 @@ Version 1.1, 2019-01-10
 
 
 
-== Web/Html5实现
+== Web即时通讯
 
-* jquery
-* vuejs
+* 轮询,也即短轮询
 
-== 安卓端实现
+
+* 长轮询
+
+* SSE
+
+* WebSocket
+
+
+
+== 安卓端即时通讯
 
 
 * 离线消息推送
 
-== iOS端实现
+== iOS端即时通讯
 
 
 * 离线消息推送
 
-== PC客户端实现
+== PC客户端即时通讯
 
 . electron
 . windows
@@ -142,6 +150,9 @@ nginx+lvs(F5)+dns
 
 
 ==== Dubbo
+
+
+== 推送云
 
 
 == 即时通讯云

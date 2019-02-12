@@ -1,4 +1,4 @@
-= IM从0到1: 打造企业级即时通讯
+= IM实战-IM In Action
 bytedesk(c) 2019 jackning
 Version 1.1, 2019-01-10
 :doctype: book
@@ -36,6 +36,7 @@ Version 1.1, 2019-01-10
 === 长轮询
 
 * 分块编码^1^
+* comet
 
 利用comet不断向服务器发起请求，服务器将请求暂时挂起，直到有新的数据的时候才返回，相对短轮询减少了请求次数；
 
@@ -43,6 +44,13 @@ Version 1.1, 2019-01-10
 === Server Send Event(SSE)
 
 服务端推送（Server Send Event），在客户端发起一次请求后会保持该连接，服务器端基于该连接持续向客户端发送数据，从HTML5开始加入。
+
+
+==== WebMVC
+
+
+==== WebFlux
+
 
 
 === WebSocket
@@ -182,7 +190,7 @@ nginx+lvs(F5)+dns
 * protobuf
 * 对接公众号/小程序
 * nodejs: 
-. electron
+. electron/qt/javafx跨平台客户端
 . vuejs
 * Flutter跨平台
 * 安全加密
@@ -199,7 +207,10 @@ nginx+lvs(F5)+dns
 * 表情解析
 * 断线重连
 * 会话置顶/标记未读
-* 心跳保活
+* 心跳保活ping/pong: 用途/设计/实现
+
+
+
 * 不通过各个客户端做介绍,而是将功能模块作为切入点, 同时嵌入各个模块的代码
 * 名字改为:IM实战
 * 服务器端通过websocket/http与im服务器交互

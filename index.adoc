@@ -28,35 +28,61 @@ Version 1.1, 2019-01-10
 
 === 概述
 
+* TCP协议层
 
-=== 轮询/短轮询
+=== 短连接
+
+==== 轮询/短轮询
 
 短轮询：利用ajax定期向服务器请求，无论数据是否更新立马返回数据，高并发情况下可能会对服务器和带宽造成压力
 
-=== 长轮询
+==== 长轮询
 
-* 分块编码^1^
 * comet
 
 利用comet不断向服务器发起请求，服务器将请求暂时挂起，直到有新的数据的时候才返回，相对短轮询减少了请求次数；
 
 
-=== Server Send Event(SSE)
+==== 分块编码
+
+* 参考^1^
+
+
+==== Server Send Event(SSE)
 
 服务端推送（Server Send Event），在客户端发起一次请求后会保持该连接，服务器端基于该连接持续向客户端发送数据，从HTML5开始加入。
 
 
-==== WebMVC
+
+===== WebMVC
 
 
-==== WebFlux
+===== WebFlux
 
 
+=== Keep-Alive
 
-=== WebSocket
+* 持久连接 
 
 
-* 长连接
+=== 长连接
+
+
+==== 概述^3^
+
+* 为什么需要长连接
+* 长连接何时会断开
+* 如何建立稳定长连接
+* mars智能心跳机制
+* 长连接数据协议及加密
+* 长连接通道建设及容灾
+
+==== Flash Socket
+
+
+==== WebSocket
+
+
 
 * 全双工（Full Duplex）是通讯传输的一个术语。 通信允许数据在两个方向上同时传输，它在能力上相当于两个单工通信方式的结合。 全双工指可以同时（瞬时）进行信号的双向传输（A→B且B→A）。
 * 单工就是在只允许甲方向乙方传送信息，而乙方不能向甲方传送 。（比喻汽车的单行道。）
@@ -68,39 +94,48 @@ Version 1.1, 2019-01-10
 . 小结
 . 引用
 
+==== PubSub
 
-=== STOMP
 
-. 概要
-. 详情
-. 小结
-. 引用
-
-=== MQTT
+==== STOMP
 
 . 概要
 . 详情
 . 小结
 . 引用
 
-=== XMPP
+==== MQTT
 
 . 概要
 . 详情
 . 小结
 . 引用
 
-=== Socket.io
+==== XMPP
 
 . 概要
 . 详情
 . 小结
 . 引用
 
-=== 自定义通讯协议
+==== Socket.io
+
+. 概要
+. 详情
+. 小结
+. 引用
+
+==== 私有通讯协议
 
 
-=== 协议对比图
+* 腾讯mars vs 美团shark
+
+
+
+==== 协议对比图
+
+
+
 
 
 == netty
@@ -179,56 +214,81 @@ nginx+lvs(F5)+dns
 
 === 云客服
 
-多租户
+* 多租户
+* 呼叫中心
 
 == 写在最后
 
 
 === 其他
 
-* IM历史演变
-* protobuf
-* 对接公众号/小程序
-* nodejs: 
+==== IM历史演变
+
+==== protobuf
+
+==== 对接公众号/小程序
+
+==== nodejs:
 . electron/qt/javafx跨平台客户端
 . vuejs
-* Flutter跨平台
-* 安全加密
-* 视频WebRTC
-* QQ/微信/钉钉通讯协议
-* 阅后即焚
-* 消息撤回
-* 粉丝/关注/好友/黑名单/备注+标签
-* 群聊:群管理
-* 扫二维码登录
-* 互动白板
-* 实时音视频,发语音
-* 小米/华为/魅族/fcm推送
-* 表情解析
-* 断线重连
-* 会话置顶/标记未读
-* 心跳保活ping/pong: 用途/设计/实现
 
+==== Flutter跨平台
 
+==== 安全加密: 结合非对称加密算法RSA和对称加密算法AES来对数据进行加密传输
 
-* 不通过各个客户端做介绍,而是将功能模块作为切入点, 同时嵌入各个模块的代码
-* 名字改为:IM实战
-* 服务器端通过websocket/http与im服务器交互
-* 单元测试
-* 压力测试
+==== 视频WebRTC
+
+==== QQ/微信/钉钉通讯协议
+
+==== 阅后即焚
+
+==== 消息撤回
+
+==== 粉丝/关注/好友/黑名单/备注+标签
+
+==== 群聊:群管理
+
+==== 扫二维码登录
+
+==== 互动白板
+
+==== 实时音视频,发语音
+
+==== 小米/华为/魅族/fcm推送
+
+==== 表情解析
+
+==== 断线重连
+
+==== 会话置顶/标记未读
+
+==== 心跳保活ping/pong: 用途/设计/实现
+
+==== 不通过各个客户端做介绍,而是将功能模块作为切入点, 同时嵌入各个模块的代码
+
+==== 服务器端通过websocket/http与im服务器交互
+
+==== 单元测试
+
+==== 压力测试
 . JMeter
-* 电商演示:产品参数
-* kubernetes-k8s
-* publish-subscribe/pubsub
 
+==== 电商演示:产品参数
 
+==== kubernetes-k8s
 
+==== publish-subscribe/pubsub
+
+==== SPDY
 
 
 == 引用:
-* java web高级编程
-* jmeter:https://dzone.com/articles/5-ways-to-load-test-popular-chat-plugins-with-jmet
-
+. java web高级编程
+. jmeter:https://dzone.com/articles/5-ways-to-load-test-popular-chat-plugins-with-jmet
+. Android 架构之长连接技术:https://juejin.im/post/5c6234426fb9a049e7029555
+. 微信团队原创分享：Android版微信后台保活实战分享(进程保活篇): http://www.52im.net/thread-210-1-1.html
+. 微信团队原创分享：Android版微信后台保活实战分享(网络保活篇):http://www.52im.net/thread-209-1-1.html
+. HTTP长连接说明: https://cloud.tencent.com/document/product/214/4149
 
 
 

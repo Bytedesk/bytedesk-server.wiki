@@ -133,6 +133,10 @@ redis也含有pubsub功能
 .. ios实例
 
 
+.. ejabberd集群部署
+.. ejabberd插件开发
+
+
 . 小结
 . 引用
 
@@ -285,16 +289,32 @@ nginx+lvs(F5)+dns
 
 ==== MySQL/Oracle
 
+
 ==== Redis
+
+. 与Xiaper整合集群部署方案
+
+
 
 ==== RabbitMQ
 
 . 与Xiaper整合集群部署方案
 
+. HAProxy
+
+
 
 ==== ActiveMQ
 
 . 与Xiaper整合集群部署方案
+
+
+===== Zookeeper
+
+. 与Xiaper整合集群部署方案
+
+
+
 
 
 === Spring boot
@@ -310,7 +330,31 @@ nginx+lvs(F5)+dns
 ==== Docker
 
 
-==== Dubbo
+
+== 端到端加密
+
+
+结合非对称加密算法RSA和对称加密算法AES来对数据进行加密传输
+
+. 防止 DNS 污染、帐号安全、第三方服务器鉴权、单点登录等等
+
+* Signal
+
+image::image/whatsapp_end_to_end.jpg[]
+
+
+
+
+* [line-through]#telegram#
+* Matrix/Roit: 去中心化
+
+
+. https://github.com/signalapp[Signal]
+. https://signal.org/docs/[Signal Protocol]
+. https://core.telegram.org/mtproto[Telegram Protocol]
+. https://matrix.org/blog/home/[Matrix-Riot]
+. https://zh.wikipedia.org/wiki/%E7%AB%AF%E5%88%B0%E7%AB%AF%E5%8A%A0%E5%AF%86[端到端加密]
+
 
 
 == 应用案例
@@ -351,9 +395,6 @@ nginx+lvs(F5)+dns
 
 ==== Flutter跨平台
 
-==== 安全加密: 结合非对称加密算法RSA和对称加密算法AES来对数据进行加密传输
-
-. 防止 DNS 污染、帐号安全、第三方服务器鉴权、单点登录等等
 
 ==== 文字聊天/图片聊天/语音聊天/语音对讲/视频WebRTC
 
@@ -402,8 +443,6 @@ nginx+lvs(F5)+dns
 
 ==== kubernetes-k8s
 
-==== publish-subscribe/pubsub
-
 ==== SPDY
 
 ==== 长连接的复用
@@ -414,7 +453,7 @@ nginx+lvs(F5)+dns
 
 ==== 游戏世界概念: 全服务器广播, 游戏IM服务器
 
-==== Matrix/Roit加密协议
+==== Cloud Native
 
 
 == 引用:

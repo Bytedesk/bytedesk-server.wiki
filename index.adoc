@@ -170,6 +170,8 @@ redis也含有pubsub功能
 
 ==== STOMP
 
+Why do we need STOMP? Well, WebSocket is just a communication protocol. It doesn’t define things like - How to send a message only to users who are subscribed to a particular topic, or how to send a message to a particular user. We need STOMP for these functionalities.
+
 . 概要
 . 详情
 

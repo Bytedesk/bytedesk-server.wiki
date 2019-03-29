@@ -6,10 +6,10 @@
 
 ## 准备
 
-- MySQL
-- Redis
-- RabbitMQ
-- Zookeeper
+- [MySQL](./mysql.md)
+- [Redis](./redis.md)
+- [RabbitMQ](./rabbitmq.md)
+- [Zookeeper](./zookeeper.md)
 
 ## 配置
 

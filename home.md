@@ -6,10 +6,10 @@
 
 ## 准备
 
-- [MySQL](./mysql.md)
-- [Redis](./redis.md)
-- [RabbitMQ](./rabbitmq.md)
-- [Zookeeper](./zookeeper.md)
+- [MySQL](https://github.com/Bytedesk/bytedesk-server/wiki/mysql)
+- [Redis](https://github.com/Bytedesk/bytedesk-server/wiki/redis)
+- [RabbitMQ](https://github.com/Bytedesk/bytedesk-server/wiki/rabbitmq)
+- [Zookeeper](https://github.com/Bytedesk/bytedesk-server/wiki/zookeeper)
 
 ## 配置
 

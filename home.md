@@ -12,3 +12,7 @@
 - Zookeeper
 
 ## 配置
+
+## 其他
+
+- [网址](https://github.com/Bytedesk/bytedesk-server/wiki)

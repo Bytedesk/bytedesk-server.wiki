@@ -26,7 +26,7 @@ MySQL 和 Oracle 二选其一
 - service mysql restart
 ```
 
-* 创建数据库，编码选择：utf8mb4_unicode_cli
+* 创建数据库，可自定义数据库名，编码选择：utf8mb4_unicode_cli，例如：
 ![create_database](./img/create_database.png)
 * 初始化数据库, 导入sql文件：[bytedesk_20190329.sql](https://github.com/Bytedesk/bytedesk-server/blob/master/mysql/bytedesk_20190329.sql)
 

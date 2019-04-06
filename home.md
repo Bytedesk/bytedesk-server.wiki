@@ -105,11 +105,15 @@ chmod 777 start.sh
 浏览器中输入 http://ip:8000/hello 查看是否有返回，如有，则启动成功
 ```
 
-#### 修改nginx负载均衡配置，执行此服务器地址
+#### 修改nginx负载均衡配置，指向此服务器地址
+
+客户端均通过nginx访问rest接口，nginx需要支持https和websocket, 具体可参考[Nginx](https://github.com/Bytedesk/bytedesk-server/wiki/nginx)
 
 #### 如需配置集群，可在多台机器上重复上述步骤即可
 
-#### 后续新版升级步骤，注意：为了不影响集群整体可用性，建议一台一台升级，也即只有第一台升级成功之后，再按照下述步骤升级第二台：
+#### 后续新版升级步骤
+
+注意：为了不影响集群整体可用性，建议一台一台升级，也即只有第一台升级成功之后，再按照下述步骤升级第二台
 
 ``` bash
 查看进程：netstat -ntlp，找到8000对应进程号
@@ -121,16 +125,18 @@ chmod 777 start.sh
 ### 安卓端
 
 - 参考demo中：自定义服务器
+- REST服务器为nginx地址
 - 其中消息服务器地址为RabbitMQ服务器地址
 
 ### iOS端
 
 - 参考demo中：自定义服务器
+- REST服务器为nginx地址
 - 其中消息服务器地址为RabbitMQ服务器地址
 
 ### web端
 
-- 修改js/data.js中默认HOST地址执行nginx地址
+- 修改js/data.js中默认HOST地址为nginx地址
 
 ## 其他
 

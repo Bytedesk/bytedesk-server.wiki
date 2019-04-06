@@ -102,9 +102,12 @@ chmod 777 start.sh
 
 ``` bash
 方法1：
-等待5分钟后，执行 netstat -ntlp, 查看8000端口号是否启动，如有，则启动成功
+  等待5分钟后，执行 netstat -ntlp, 查看8000端口号是否启动，如有，则启动成功
+
 方法2：
-浏览器中输入 http://ip:8000/hello 查看是否有返回，如有，则启动成功
+  浏览器中输入 http://ip:8000/hello 查看是否有返回，如有，则启动成功
+  
+其中：ip为此台服务器地址
 ```
 
 #### 修改nginx负载均衡配置，指向此服务器地址
@@ -112,6 +115,8 @@ chmod 777 start.sh
 客户端均通过nginx访问rest接口，nginx需要支持https和websocket, 具体可参考[Nginx](https://github.com/Bytedesk/bytedesk-server/wiki/nginx)
 
 #### 如需配置集群，可在多台机器上重复上述步骤即可
+
+#### 集群扩容，可在新增机器上重复上述步骤即可
 
 #### 后续新版升级步骤
 

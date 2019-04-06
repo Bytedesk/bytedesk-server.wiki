@@ -82,7 +82,7 @@ spring.rabbitmq.stomp.passcode=stomp_web
 - ZooKeeper
 
 ``` bash
-zk.url=ip:port
+zk.url=127.0.0.1:2181
 ```
 
 - 上传到服务器

@@ -16,9 +16,11 @@
 
 ### 服务器端
 
-- [下载](https://github.com/Bytedesk/bytedesk-server/releases/download/v2.1.5-alpha/2.1.5-SNAPSHOT.zip)
-- 解压
-- 修改配置config/application.properties，将以下值均修改为自定义服务器配置
+#### [下载](https://github.com/Bytedesk/bytedesk-server/releases/download/v2.1.5-alpha/2.1.5-SNAPSHOT.zip)
+
+#### 解压
+
+#### 修改配置config/application.properties，将以下值均修改为自定义服务器配置
 
 - MySQL
 
@@ -103,11 +105,11 @@ chmod 777 start.sh
 浏览器中输入 http://ip:8000/hello 查看是否有返回，如有，则启动成功
 ```
 
-- 修改nginx负载均衡配置，执行此服务器地址
+#### 修改nginx负载均衡配置，执行此服务器地址
 
-- 如需配置集群，可在多台机器上重复上述步骤即可
+#### 如需配置集群，可在多台机器上重复上述步骤即可
 
-- 后续新版升级步骤，注意为了不影响集群整体可用性，建议一台一台升级，也即只有第一台升级成功之后，再按照下述步骤升级第二台：
+#### 后续新版升级步骤，注意为了不影响集群整体可用性，建议一台一台升级，也即只有第一台升级成功之后，再按照下述步骤升级第二台：
 
 ``` bash
 查看进程：netstat -ntlp，找到8000对应进程号

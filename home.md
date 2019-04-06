@@ -39,7 +39,7 @@ spring.datasource.password=
 spring.cache.type=Redis
 spring.redis.database=0
 # Redis服务器地址
-spring.redis.host=127.0.0.1
+spring.redis.host=
 # Redis服务器连接端口
 spring.redis.port=6379
 # Redis服务器连接密码（默认为空）
@@ -55,7 +55,7 @@ upload.type=tencent
 # 存储桶所属地域
 tencent.bucket.location=
 # 存储桶名称
-tencent.bucket.name=bytedesk-
+tencent.bucket.name=
 # 访问域名
 tencent.bucket.domain=
 

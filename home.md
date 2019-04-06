@@ -14,19 +14,18 @@
 
 ## 配置
 
-
 ### 服务器端
 
 - [下载](https://github.com/Bytedesk/bytedesk-server/releases/download/v2.1.5-alpha/2.1.5-SNAPSHOT.zip)
 - 解压
-- 修改配置config/application.properties
+- 修改配置config/application.properties，将以下值均修改为自定义服务器配置
 
 - MySQL
 
 ``` bash
 # mysql 5.7
 #spring.datasource.driver-class-name=com.mysql.jdbc.Driver
-spring.datasource.url=jdbc:mysql://127.0.0.1:3306/bytedesk?autoReconnect=true&characterEncoding=utf8&useSSL=true
+spring.datasource.url=jdbc:mysql://localhost:3306/数据库名?autoReconnect=true&characterEncoding=utf8&useSSL=true&serverTimezone=GMT%2B8
 spring.datasource.username=root
 spring.datasource.password=
 ```
@@ -52,11 +51,11 @@ spring.redis.password=
 upload.type=tencent
 # 创建bucket并需要在此bucket下创建文件夹：apns/development(二级文件夹), apns/production(二级文件夹), avatars, images, voices, files
 # 存储桶所属地域
-tencent.bucket.location=ap-shanghai
+tencent.bucket.location=
 # 存储桶名称
-tencent.bucket.name=bytedesk-1251020864
+tencent.bucket.name=bytedesk-
 # 访问域名
-tencent.bucket.domain=https://bytedesk-1251020864.cos.ap-shanghai.myqcloud.com
+tencent.bucket.domain=
 
 #API密钥管理获取
 tencent.appid=
@@ -82,9 +81,41 @@ spring.rabbitmq.stomp.passcode=stomp_web
 zk.url=ip:port
 ```
 
+- 上传到服务器
+- 修改start.sh权限为可执行权限，如：
+
+``` bash
+chmod 777 start.sh
+```
+
+- 启动：
+
+``` bash
+./start.sh
+```
+
+- 查看是否启动成功
+
+``` bash
+方法1：
+等待5分钟后，执行 netstat -ntlp, 查看8000端口号是否启动，如有，则启动成功
+方法2：
+浏览器中输入 http://ip:8000/hello 查看是否有返回，如有，则启动成功
+```
+
+- 修改nginx负载均衡配置，执行此服务器地址
+
+- 如需配置集群，可在多台机器上重复上述步骤即可
+
 ### 安卓端
 
+- 参考demo中：自定义服务器
+- 其中消息服务器地址为RabbitMQ服务器地址
+
 ### iOS端
+
+- 参考demo中：自定义服务器
+- 其中消息服务器地址为RabbitMQ服务器地址
 
 ### web端
 

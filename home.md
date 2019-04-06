@@ -119,6 +119,8 @@ chmod 777 start.sh
 
 ### web端
 
+- 修改js/data.js中默认HOST地址执行nginx地址
+
 ## 其他
 
 - [网址](https://github.com/Bytedesk/bytedesk-server/wiki)

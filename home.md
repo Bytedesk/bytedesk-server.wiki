@@ -48,6 +48,8 @@ spring.redis.password=
 
 - 上传文件
 
+支持服务器本地存储、阿里云OSS、腾讯云对象存储三种存储方式，其中本地存储不支持集群，下面说明以腾讯云为例
+
 ``` bash
 # 腾讯云cos
 upload.type=tencent

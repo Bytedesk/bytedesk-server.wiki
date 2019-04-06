@@ -20,6 +20,16 @@
 
 #### 解压
 
+目录结构
+
+``` bash
+.
+├─ config
+│  └─ application.properties
+├─ start.sh
+└─ xiaper-spring-boot-sample-webmvc-2.1.5-SNAPSHOT.jar
+```
+
 #### 修改配置config/application.properties，将以下值均修改为自定义服务器配置
 
 - MySQL

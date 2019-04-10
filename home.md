@@ -14,6 +14,8 @@
 
 ## 配置
 
+- 安装[jdk8](https://github.com/Bytedesk/bytedesk-server/wiki/java)
+
 ### 服务器端
 
 #### [下载](https://github.com/Bytedesk/bytedesk-server/releases/download/v2.1.5-alpha/2.1.5-SNAPSHOT.zip)

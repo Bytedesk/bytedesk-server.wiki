@@ -68,7 +68,7 @@ upload.type=tencent
 # 创建bucket并需要在此bucket下创建文件夹：apns/development(二级文件夹), apns/production(二级文件夹), avatars, images, voices, files
 # 存储桶所属地域
 tencent.bucket.location=
-# 存储桶名称
+# 存储桶名称，桶内需要创建4个文件夹：avatars、images、files、voices
 tencent.bucket.name=
 # 访问域名
 tencent.bucket.domain=
@@ -78,6 +78,7 @@ tencent.appid=
 tencent.secretid=
 tencent.secretkey=
 ```
+
 
 - RabbitMQ
 

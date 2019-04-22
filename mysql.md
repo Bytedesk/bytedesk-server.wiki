@@ -35,6 +35,7 @@ MySQL 和 Oracle 二选其一
 ``` bash
 # 创建数据库
 mysql>CREATE DATABASE bytedesk CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+# ALTER TABLE message MODIFY COLUMN content VARCHAR(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 # 使用数据库
 mysql>use bytedesk;
 # 导入.sql文件

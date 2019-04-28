@@ -8,8 +8,9 @@ MySQL 和 Oracle 二选其一
 
 ## 配置(可选)
 
-``` bash
 - [下载mysql-apt-config_0.8.12-1_all.deb](https://dev.mysql.com/downloads/repo/apt/)
+
+``` bash
 - sudo dpkg -i mysql-apt-config_0.8.12-1_all.deb
 - sudo apt-get update
 - sudo apt-get install mysql-server

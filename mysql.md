@@ -17,10 +17,10 @@ MySQL 和 Oracle 二选其一
 - sudo apt-get install mysql-server
 
 # 默认密码为空, 需要设置密码, 暂定为: password。(可选，也可以在安装过程中设置密码)
-- mysql -u root
-- use mysql;
-- update user set password=PASSWORD("password") where User='root';
-- flush privileges;
+# - mysql -u root
+# - use mysql;
+# - update user set password=PASSWORD("password") where User='root';
+# - flush privileges;
 
 # 开启远程登录//mysql 远程连接
 - GRANT ALL PRIVILEGES ON  *.*  TO  'root'@'%' IDENTIFIED BY 'password' WITH GRANT OPTION;

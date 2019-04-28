@@ -8,14 +8,15 @@ MySQL 和 Oracle 二选其一
 
 ## 配置(可选)
 
-- [下载mysql-apt-config_0.8.12-1_all.deb](https://dev.mysql.com/downloads/repo/apt/)
+<!-- - [下载mysql-apt-config_0.8.12-1_all.deb](https://dev.mysql.com/downloads/repo/apt/) -->
 
 ``` bash
-- sudo dpkg -i mysql-apt-config_0.8.12-1_all.deb
+# - sudo dpkg -i mysql-apt-config_0.8.12-1_all.deb
+# - 弹出配置界面，选择mysql-5.7, 选择ok
 - sudo apt-get update
 - sudo apt-get install mysql-server
 
-# 默认密码为空, 需要设置密码, 暂定为: password
+# 默认密码为空, 需要设置密码, 暂定为: password。(可选，也可以在安装过程中设置密码)
 - mysql -u root
 - use mysql;
 - update user set password=PASSWORD("password") where User='root';

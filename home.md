@@ -92,12 +92,6 @@ spring.rabbitmq.stomp.login=stomp_web
 spring.rabbitmq.stomp.passcode=stomp_web
 ```
 
-- ZooKeeper
-
-``` bash
-zk.url=127.0.0.1:2181
-```
-
 - 上传到服务器
 - 修改start.sh权限为可执行权限，如：
 

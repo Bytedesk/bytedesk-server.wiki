@@ -32,6 +32,7 @@
 ``` bash
 # master: 外网ip: 47.98.54.86 内网ip: 172.16.81.2
 vi /etc/mysql/mysql.conf.d/mysqld.cnf
+# 注释掉bind-address = 127.0.0.1
 #需要备份的数据库
 # binlog-do-db=bytedesk
 #不需要备份的数据库
@@ -40,13 +41,14 @@ vi /etc/mysql/mysql.conf.d/mysqld.cnf
 log-bin=mysql-bin
 # 设置server_id，一般设置为IP,注意要唯一
 server_id=1
-# 重启Mysqld服务
-service mysqld restart
 # 进入命令console
 mysql -u root -p
 # 创建数据同步用户，并赋予权限
-CREATE USER 'bytedesk'@'%' IDENTIFIED BY 'password';
-GRANT REPLICATION SLAVE ON *.* TO 'bytedesk'@'%';
+mysql> CREATE USER 'bytedesk'@'%' IDENTIFIED BY 'password';
+mysql> GRANT REPLICATION SLAVE ON *.* TO 'bytedesk'@'%';
+mysql> flush privileges;
+# 重启Mysqld服务
+service mysqld restart
 ```
 
 第二步
@@ -54,6 +56,7 @@ GRANT REPLICATION SLAVE ON *.* TO 'bytedesk'@'%';
 ``` bash
 # slave: 外网ip: 47.99.38.99, 内网ip: 172.16.81.1
 vi /etc/mysql/mysql.conf.d/mysqld.cnf
+# log-bin=mysql-bin   #[可选]启用二进制日志
 # 设置server_id，一般设置为IP,注意要唯一
 server_id=2
 # 重启
@@ -76,17 +79,18 @@ mysql> show master status;
 mysql -u root -p
 # 根据第三步中的信息，修改下面命令
 mysql> change master to master_host='172.16.81.2', master_user='bytedesk', master_password='password', master_port=3306, master_log_file='mysql-bin.000001', master_log_pos=0, master_connect_retry=30;
-#
+# 启动 slave 从库
 mysql> start slave;
-#
+# 查看 slave 从库
 mysql> show slave status\G;
+# 若Slave_IO_Running和Slave_SQL_Running均为Yes，则表示连接正常。
 ```
 
 第五步
 
 ``` bash
 # 测试
-
+在master执行插入、更新、删除等操作，在slave查看是否同步
 ```
 
 常用命令
@@ -106,9 +110,4 @@ mysql> show binlog events in 'mysql-bin.000001';
 mysql> START SLAVE;
 # 停止从库复制线程
 mysql> STOP SLAVE;
-```
-
-## 读写分离
-
-``` bash
 ```

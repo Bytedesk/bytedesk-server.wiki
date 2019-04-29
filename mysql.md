@@ -15,6 +15,7 @@ MySQL 和 Oracle 二选其一
 - sudo apt-get update
 - sudo apt-get install mysql-server
 
+GRANT ALL PRIVILEGES ON  *.*  TO  'root'@'%' IDENTIFIED BY 'C8aJEVCCvSA1VFi8' WITH GRANT OPTION;
 # 默认密码为空, 需要设置密码, 暂定为: password。(可选，也可以在安装过程中设置密码)
 # - mysql -u root
 # - use mysql;

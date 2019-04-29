@@ -111,3 +111,8 @@ mysql> START SLAVE;
 # 停止从库复制线程
 mysql> STOP SLAVE;
 ```
+
+## 读写分离
+
+``` bash
+```

@@ -21,6 +21,23 @@ cd redis-4.0.14
 make && make install
 ```
 
+安装完成后，在redis-4.0.14安装目录下会出现一个bin目录，bin目录下有几个可执行文件
+
+``` bash
+# 性能测试工具
+redis-benchmark
+# AOF文件修复工具
+redis-check-aof
+# RDB文件检测工具（快照持久化文件）
+redis-check-rdb
+# 命令行客户端
+redis-cli
+# redis哨兵
+redis-sentinel -> redis-server
+# redis服务器启动命令
+redis-server
+```
+
 ## 配置
 
 ``` bash

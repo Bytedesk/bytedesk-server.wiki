@@ -10,6 +10,7 @@ vi /etc/redis/redis.conf
 # 取消注释：requirepass foobared，修改密码： requirepass 你的密码
 # 远程访问：添加注释 bind 127.0.0.1 ::1
 # 重启: service redis restart
+# 停止: service redis stop
 ```
 
 ## 配置

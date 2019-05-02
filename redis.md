@@ -3,7 +3,7 @@
 ## 安装
 
 ``` bash
-# 安装redis：
+# 命令安装redis：
 sudo apt-get install redis-server
 # 修改密码：
 vi /etc/redis/redis.conf
@@ -11,6 +11,14 @@ vi /etc/redis/redis.conf
 # 远程访问：添加注释 bind 127.0.0.1 ::1
 # 重启: service redis restart
 # 停止: service redis stop
+```
+
+``` bash
+# 源码安装
+wget http://download.redis.io/releases/redis-4.0.14.tar.gz
+tar xzf redis-4.0.14.tar.gz
+cd redis-4.0.14
+make && make install
 ```
 
 ## 配置

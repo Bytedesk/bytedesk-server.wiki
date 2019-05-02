@@ -56,4 +56,3 @@ spring.redis.cluster.nodes=192.168.0.159:7001,192.168.0.159:7002
 - [phpRedisAdmin](https://github.com/erikdubbelboer/phpRedisAdmin)
 - [RedisDesktopManager Windows](https://www.daxiblog.com/redis%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7redisdesktopmanager-0-9-9-%E5%AE%89%E8%A3%85%E5%8C%85%E4%B8%8B%E8%BD%BD/)
 - [RedisDesktopManager Mac](https://github.com/onewe/RedisDesktopManager-Mac/releases/tag/0.9.9)
-- [Redis cluster tutorial](https://redis.io/topics/cluster-tutorial)

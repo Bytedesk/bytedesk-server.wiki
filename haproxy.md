@@ -200,8 +200,6 @@ cd /usr/local/haproxy
 http://ip:8100/stats
 ```
 
-## 高可用
-
 ## 参考
 
 - [HAProxy](http://www.haproxy.org/)

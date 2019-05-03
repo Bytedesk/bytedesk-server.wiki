@@ -214,6 +214,10 @@ chmod 777 /etc/keepalived/check_haproxy.sh
 ``` bash
 # 查看keepalived状况
 service keepalived status
+# 启动、关闭、重启
+service keepalived start
+service keepalived stop
+service keepalived restart
 # 查看Keepalived生成的VIP是否与主服务器绑定
 ip addr
 # 停止
@@ -228,10 +232,6 @@ killall keepalived
 # chkconfig keepalived on
 # 查看开机启动的服务
 # chkconfig –list
-# 启动、关闭、重启
-# service keepalived start
-# service keepalived stop
-# service keepalived restart
 #
 # ubuntu: chkconfig: command not found 解决方案：
 # ubuntu中chkconfig已经被sysv-rc-conf替代，具体如下操作如下

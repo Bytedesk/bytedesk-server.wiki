@@ -57,3 +57,4 @@ vi /etc/hosts
 - [KeepAlived](https://www.keepalived.org/)
 - [用 HAproxy 搭建 RabbitMQ 集群](https://www.cnblogs.com/tiantiandas/p/rabbitmq_haproxy.html)
 - [基于 Keepalived + HAproxy 的 RabbitMQ 高可用配置实践](https://hoxis.github.io/keepalived-haproxy-rabbitmq.html)
+- [RabbitMQ分布式集群架构](https://blog.csdn.net/WoogeYu/article/details/51119101)

@@ -1,5 +1,10 @@
 # rabbitmq集群
 
+RabbitMQ Cluster是根据Erlang的实现的。必须满足一下几个要求：
+
+- 所有机器上，必须Erlang运行时和RabbitMQ的版本相同。（否则会不能连接到一起）
+- 所有机器上，的Erlang的Cookie都相同。
+
 ``` bash
 # 同步hosts
 vi /etc/hosts
@@ -10,6 +15,24 @@ vi /etc/hosts
 
 ``` bash
 # 同步.erlang.cookie
+```
+
+``` bash
+# 192.168.0.1
+./bin/rabbitmq-server -detached #让当前rabbitmq-server的进程后台运行。
+./bin/rabbitmqctl cluster_status          #获得集群配置信息。
+```
+
+``` bash
+# 192.168.0.2 && 192.168.0.3
+./bin/rabbitmqctl stop_app  #停止rabbitmq运行
+./bin/rabbitmqctl join_cluster --ram rabbit@mq-01  #加入到rabbit节点中，使用内存模式。
+./bin/rabbitmqctl cluster_status  #查看状态
+./bin/rabbitmqctl start_app  #启动rabbitmq
+./bin/rabbitmqctl cluster_status  #查看状态
+```
+
+``` bash
 ```
 
 ``` bash

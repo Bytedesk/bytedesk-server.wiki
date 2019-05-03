@@ -6,25 +6,36 @@
 
 ``` bash
 tar -xzvf haproxy-1.9.7.tar.gz
+# 查看系统内核版本号
+uname -r
+mkdir /usr/local/haprpxy
+make TARGET=generic ARCH=x86_64 PREFIX=/usr/local/haprpxy
+make install PREFIX=/usr/local/haprpxy
+```
 
+```bash
+# 添加haproxy组
+groupadd haproxy
+# 创建nginx运行账户haproxy并加入到haproxy组，不允许haproxy
+useradd -g haproxy haproxy -s /bin/false
 ```
 
 ## 配置
 
 ``` bash
-#全局配置
+# 全局配置
 global
   #日志输出配置，所有日志都记录在本机，通过local0输出
   log 127.0.0.1 local0 info
   #最大连接数
   maxconn 4096
   #改变当前的工作目录
-  chroot /opt/haproxy-1.9.7
+  chroot /usr/local/haprpxy
   #以守护进程方式运行haproxy #debug #quiet
   daemon
   #debug
   #当前进程pid文件
-  pidfile /opt/haproxy-1.9.7/haproxy.pid
+  pidfile /usr/local/haprpxy/haproxy.pid
   user haproxy
   group haproxy
 
@@ -83,6 +94,13 @@ listen monitor :8100
   # stats show-node
   # stats auth admin:password
   # stats uri /haproxy?stats
+```
+
+```bash
+# 启动
+./usr/local/haproxy/sbin/haproxy -f /usr/local/haproxy/haproxy.cfg
+# 浏览器打开，其中ip为服务器地址
+http://ip:8100/stats
 ```
 
 ## 高可用

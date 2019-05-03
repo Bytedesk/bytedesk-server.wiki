@@ -34,7 +34,9 @@ cp /usr/local/keepalived/etc/keepalived/keepalived.conf /etc/keepalived/keepaliv
 # 查看开机启动的服务
 # chkconfig –list
 # 启动、关闭、重启
-# service keepalived start|stop|restart
+# service keepalived start
+# service keepalived stop
+# service keepalived restart
 #
 # ubuntu: chkconfig: command not found 解决方案：
 # ubuntu中chkconfig已经被sysv-rc-conf替代，具体如下操作如下
@@ -48,6 +50,7 @@ cp /usr/local/keepalived/etc/keepalived/keepalived.conf /etc/keepalived/keepaliv
 一个功能比较完整的常用的keepalived配置文件，主要包含三块：全局定义块、VRRP实例定义块和虚拟服务器定义块。全局定义块是必须的，如果keepalived只用来做HA，虚拟服务器是可选的。
 
 ``` bash
+! Configuration File for keepalived
 #全局定义块
 global_defs {
   # 用于服务有故障时发送邮件报警，可选项，不建议用. 需要系统开启sendmail服务，建议用第三独立监控服务，如用nagios全面监控代替
@@ -59,105 +62,178 @@ global_defs {
   # smtp_server smtp.163.com
   # smtp_connect_timeout 10000
   # lvs负载均衡器标识，在一个网络内，它的值应该是唯一的
-  lvs_id string
+  # lvs_id string
   # 标识本节点的字条串,通常为hostname
-  router_id string
+  router_id LVS_DEVEL
+  # vrrp_skip_check_adv_addr
+  # vrrp_strict
+  # vrrp_garp_interval 0
+  # vrrp_gna_interval 0
+}
+
+#Haproxy服务启动
+vrrp_script chk_haproxy {
+  #监控haproxy进程的脚本, 根据自己的实际路径放置
+  script "/etc/keepalived/check_haproxy.sh"
+  interval 2
+  weight -4
 }
 
 #VRRP 实例定义块
-vrrp_sync_group string {
-  group {
-    string
-    string
-  }
-}
+# vrrp_sync_group string {
+#   group {
+#     string
+#     string
+#   }
+# }
 
-vrrp_instance string {
+vrrp_instance VI_1 {
   # 实例状态，只有MASTER 和 BACKUP两种状态，并且需要全部大写
-  state MASTER|BACKUP
-  virtual_router_id num
+  #主机为MASTER，备机为BACKUP
+  state MASTER
+  #主备机必须相同
+  virtual_router_id 51
   # 对外提供服务的网卡接口，即VIP绑定的网卡接口
-  interface string
+  #监测网络端口，用ipconfig查看
+  interface eth0
   # 本机IP地址
-  mcast_src_ip @IP
+  # mcast_src_ip @IP
   # 节点优先级，取值范围0～254，MASTER要比BACKUP高
-  priority num
+  #主备机取不同的优先级，主机要大。从服务器上改为120
+  priority 150
+  #VRRP Multicast广播周期秒数
   # MASTER与BACKUP节点间同步检查的时间间隔，单位为秒
-  advert_int num
+  advert_int 1
   # 禁止抢占服务
-  nopreempt
+  # nopreempt
   # 有故障时是否激活邮件通知
-  smtp_alert
-  lvs_sync_daemon_interface string
+  # smtp_alert
+  # lvs_sync_daemon_interface string
   authentication {
-      auth_type PASS|AH
-      auth_pass string
+    #VRRP认证方式
+    auth_type PASS
+    #VRRP口令 主备机密码必须相同
+    auth_pass 1111
   }
-
-  virtual_ipaddress {  # Block limited to 20 IP addresses @IP
-      @IP
-      @IP
+  #调用haproxy进程检测脚本
+  track_script {
+    chk_haproxy
+  }
+   #VIP 漂移地址 即集群IP地址
+  virtual_ipaddress {
+    192.168.200.16
+    # 192.168.200.17
   }
 }
 
 #虚拟服务器定义块
-virtual_server (@IP PORT)|(fwmark num) {
-  # 健康检查时间间隔，单位：秒
-  delay_loop num
-  # 负载均衡调度算法，互联网应用常用方式为wlc或rr
-  lb_algo rr|wrr|lc|wlc|sh|dh|lblc
-  # 负载均衡转发规则。包括DR、NAT、TUN 3种，一般使用路由（DR）转发规则
-  lb_kind NAT|DR|TUN
-  # http服务会话保持时间，单位：秒
-  persistence_timeout num
-  # 转发协议，分为TCP和UDP两种
-  protocol TCP|UDP
-  # 真实服务器IP和端口，可以定义多个
-  real_server @IP PORT {
-    # 负载权重，值越大，转发的优先级越高
-    weight num
-    # 服务停止后执行的脚本
-    notify_down /path/script.sh
-    # 服务有效性检测
-    TCP_CHECK {
-      # 服务连接端口
-      connect_port num
-      # 服务连接超时时长，单位：秒
-      connect_timeout num
-      # 服务连接失败重试次数
-      # nb_get_retry
-      # 重试连接间隔，单位：秒
-      # delay_before_retry
-    }
-  }
+# virtual_server 192.168.200.100 443 {
+  # # 健康检查时间间隔，单位：秒
+  # delay_loop 6
+  # # 负载均衡调度算法，互联网应用常用方式为wlc或rr
+  # # lb_algo rr|wrr|lc|wlc|sh|dh|lblc
+  # lb_algo rr
+  # # 负载均衡转发规则。包括DR、NAT、TUN 3种，一般使用路由（DR）转发规则
+  # # lb_kind NAT|DR|TUN
+  # lb_kind NAT
+  # # http服务会话保持时间，单位：秒
+  # persistence_timeout 30
+  # # 转发协议，分为TCP和UDP两种
+  # # protocol TCP|UDP
+  # protocol TCP
+  # # 真实服务器IP和端口，可以定义多个
+  # real_server 192.168.200.4 1358 {
+  #   # 负载权重，值越大，转发的优先级越高
+  #   weight 1
+  #   # 服务停止后执行的脚本
+  #   # notify_down /path/script.sh
+  #   # 服务有效性检测
+  #   TCP_CHECK {
+  #     # 服务连接端口
+  #     connect_port num
+  #     # 服务连接超时时长，单位：秒
+  #     connect_timeout num
+  #     # 服务连接失败重试次数
+  #     # nb_get_retry
+  #     # 重试连接间隔，单位：秒
+  #     # delay_before_retry
+  #   }
+  # }
 
-  real_server @IP PORT {
-    weight num
-    MISC_CHECK {
-        misc_path /path_to_script/script.sh(or misc_path “/path_to_script/script.sh <arg_list>”)
-    }
-  }
+  # real_server 192.168.200.5 1358 {
+  #   weight 1
+  #   HTTP_GET {
+  #     url {
+  #       path /testurl/test.jsp
+  #       digest 640205b7b0fc66c1ea91c463fac6334d
+  #     }
+  #     url {
+  #       path /testurl2/test.jsp
+  #       digest 640205b7b0fc66c1ea91c463fac6334d
+  #     }
+  #     url {
+  #       path /testurl3/test.jsp
+  #       digest 640205b7b0fc66c1ea91c463fac6334d
+  #     }
+  #     connect_timeout 3
+  #     retry 3
+  #     delay_before_retry 3
+  #   }
+  # }
 
-  real_server @IP PORT {
-    weight num
-    HTTP_GET|SSL_GET {
-      url {
-          # You can add multiple url block path alphanum
-          digest alphanum
-      }
-      connect_port num
-      connect_timeout num
-      nb_get_retry num
-      delay_before_retry num
-    }
-  }
-}
+  # real_server @IP PORT {
+  #   weight num
+  #   MISC_CHECK {
+  #       misc_path /path_to_script/script.sh(or misc_path “/path_to_script/script.sh <arg_list>”)
+  #   }
+  # }
+
+  # real_server @IP PORT {
+  #   weight num
+  #   HTTP_GET|SSL_GET {
+  #     url {
+  #         # You can add multiple url block path alphanum
+  #         digest alphanum
+  #     }
+  #     connect_port num
+  #     connect_timeout num
+  #     nb_get_retry num
+  #     delay_before_retry num
+  #   }
+  # }
+# }
 ```
 
 ``` bash
+# 编辑文件check_haproxy.sh
+vi /etc/keepalived/check_haproxy.sh
 ```
 
 ``` bash
+# check_haproxy.sh文件内容
+#!/bin/bash
+if [ $(ps -C haproxy --no-header | wc -l) -eq 0 ]; then
+   /usr/local/haproxy/sbin/haproxy -f /usr/local/haproxy/conf/haproxy.cfg
+   sleep 3
+
+   if [ $(ps -C haproxy --no-header | wc -l) -eq 0 ]; then
+          /etc/init.d/keepalived stop
+   fi
+fi
+```
+
+``` bash
+# 此文件root组读写权限,并且允许程序执行此文件
+chmod 777 /etc/keepalived/check_haproxy.sh
+```
+
+``` bash
+# 查看keepalived状况
+service keepalived status
+# 查看Keepalived生成的VIP是否与主服务器绑定
+ip addr
+# 停止
+killall keepalived
 ```
 
 ## 参考

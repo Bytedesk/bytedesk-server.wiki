@@ -199,7 +199,7 @@ cd /usr/local/haproxy
 # 浏览器打开，其中ip为服务器地址，如：http://47.98.54.86:8100/stats
 http://ip:8100/stats
 # 停止
-# killall haproxy
+killall haproxy
 # 查看HAproxy状况
 ps -aux|grep haproxy
 ```

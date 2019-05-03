@@ -25,26 +25,6 @@ mkdir /etc/keepalived
 cp /usr/local/keepalived/etc/keepalived/keepalived.conf /etc/keepalived/keepalived.conf
 ```
 
-``` bash
-# 可选部分，可忽略
-# 加为系统服务
-# chkconfig –-add keepalived
-# 开机启动
-# chkconfig keepalived on
-# 查看开机启动的服务
-# chkconfig –list
-# 启动、关闭、重启
-# service keepalived start
-# service keepalived stop
-# service keepalived restart
-#
-# ubuntu: chkconfig: command not found 解决方案：
-# ubuntu中chkconfig已经被sysv-rc-conf替代，具体如下操作如下
-# sudo apt install sysv-rc-conf
-# sudo cp /usr/sbin/sysv-rc-conf /usr/sbin/chkconfig
-# sysv-rc-conf keepalived on
-```
-
 ## 配置
 
 一个功能比较完整的常用的keepalived配置文件，主要包含三块：全局定义块、VRRP实例定义块和虚拟服务器定义块。全局定义块是必须的，如果keepalived只用来做HA，虚拟服务器是可选的。
@@ -71,35 +51,31 @@ global_defs {
   # vrrp_gna_interval 0
 }
 
-#Haproxy服务启动
+#Haproxy服务启动, 监测haproxy进程状态，健康检查，每2秒执行一次
 vrrp_script chk_haproxy {
   #监控haproxy进程的脚本, 根据自己的实际路径放置
   script "/etc/keepalived/check_haproxy.sh"
+  #每两秒进行一次
   interval 2
+  #如果script中的指令执行失败，vrrp_instance的优先级会减少4个点
   weight -4
 }
-
-#VRRP 实例定义块
-# vrrp_sync_group string {
-#   group {
-#     string
-#     string
-#   }
-# }
 
 vrrp_instance VI_1 {
   # 实例状态，只有MASTER 和 BACKUP两种状态，并且需要全部大写
   #主机为MASTER，备机为BACKUP
   state MASTER
   #主备机必须相同
+  #取值在0-255之间，用来区分多个instance的VRRP组播，同一网段中virtual_router_id的值不能重复，否则会出错。
   virtual_router_id 51
   # 对外提供服务的网卡接口，即VIP绑定的网卡接口
-  #监测网络端口，用ipconfig查看
+  # 监测网络端口，用ipconfig查看, 服务器固有IP（非VIP）的网卡
   interface eth0
-  # 本机IP地址
+  # 本机IP地址, MASTER服务器IP,从服务器写从服务器的IP
   # mcast_src_ip @IP
   # 节点优先级，取值范围0～254，MASTER要比BACKUP高
   #主备机取不同的优先级，主机要大。从服务器上改为120
+  #用来选举master的，要成为master，那么这个选项的值最好高于其他机器50个点。此时，从服务器要低于100；
   priority 150
   #VRRP Multicast广播周期秒数
   # MASTER与BACKUP节点间同步检查的时间间隔，单位为秒
@@ -109,11 +85,12 @@ vrrp_instance VI_1 {
   # 有故障时是否激活邮件通知
   # smtp_alert
   # lvs_sync_daemon_interface string
+  #认证区域
   authentication {
-    #VRRP认证方式
+    #VRRP认证方式, 推荐使用PASS（密码只识别前8位）
     auth_type PASS
     #VRRP口令 主备机密码必须相同
-    auth_pass 1111
+    auth_pass 12345678
   }
   #调用haproxy进程检测脚本
   track_script {
@@ -121,10 +98,17 @@ vrrp_instance VI_1 {
   }
    #VIP 漂移地址 即集群IP地址
   virtual_ipaddress {
-    192.168.200.16
-    # 192.168.200.17
+    47.98.54.86
   }
 }
+
+#VRRP 实例定义块
+# vrrp_sync_group string {
+#   group {
+#     string
+#     string
+#   }
+# }
 
 #虚拟服务器定义块
 # virtual_server 192.168.200.100 443 {
@@ -234,6 +218,26 @@ service keepalived status
 ip addr
 # 停止
 killall keepalived
+```
+
+``` bash
+# 可选部分，可忽略
+# 加为系统服务
+# chkconfig –-add keepalived
+# 开机启动
+# chkconfig keepalived on
+# 查看开机启动的服务
+# chkconfig –list
+# 启动、关闭、重启
+# service keepalived start
+# service keepalived stop
+# service keepalived restart
+#
+# ubuntu: chkconfig: command not found 解决方案：
+# ubuntu中chkconfig已经被sysv-rc-conf替代，具体如下操作如下
+# sudo apt install sysv-rc-conf
+# sudo cp /usr/sbin/sysv-rc-conf /usr/sbin/chkconfig
+# sysv-rc-conf keepalived on
 ```
 
 ## 参考

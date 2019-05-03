@@ -29,8 +29,9 @@ cp /usr/local/keepalived/etc/keepalived/keepalived.conf /etc/keepalived/keepaliv
 
 ![架构图](./img/keepalived.png)
 
-在两台机器上，分别配置主备。
-Keepalived MASTER 配置文件
+如图所示，两台Keepalived服务器之间通过VRRP进行交互，对外部虚拟出一个VIP为192.168.0.10。Keepalived与HAProxy部署在同一台机器上，两个Keepalived服务实例匹配两个HAProxy服务实例，这样通过Keeaplived实现HAProxy的双机热备。所以在上一小节的192.168.0.9的基础之上，还要再部署一台HAProxy服务，IP地址为192.168.0.8。整条调用链路为：客户端通过VIP建立通信链路；通信链路通过Keeaplived的Master节点路由到对应的HAProxy之上；HAProxy通过负载均衡算法将负载分发到集群中的各个节点之上。正常情况下客户端的连接通过图中左侧部分进行负载分发。当Keepalived的Master节点挂掉或者HAProxy挂掉无法恢复，那么Backup提升为Master，客户端的连接通过图中右侧部分进行负载分发。如果你追求要更高的可靠性，可以加入多个Backup角色的Keepalived节点来实现一主多从的多机热备。当然这样会提升硬件资源的成本，该如何抉择需要更细致的考恒，一般情况下双机热备的配备已足够满足应用需求。
+
+接下来我们要修改/etc/keepalived/keepalived.conf文件. 在两台机器上，分别配置主备。Keepalived MASTER 配置文件
 
 ``` bash
 #全局定义块
@@ -48,10 +49,6 @@ global_defs {
   # 标识本节点的字条串,通常为hostname
   # 此为主服务器配置，从服务器上面需要修改为 BYTEDESK_SLAVE 或其他
   router_id BYTEDESK_MASTER
-  # vrrp_skip_check_adv_addr
-  # vrrp_strict
-  # vrrp_garp_interval 0
-  # vrrp_gna_interval 0
 }
 
 #Haproxy服务启动, 监测haproxy进程状态，健康检查，每2秒执行一次

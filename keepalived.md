@@ -50,17 +50,18 @@ cp /usr/local/keepalived/etc/keepalived/keepalived.conf /etc/keepalived/keepaliv
 ``` bash
 #全局定义块
 global_defs {
-  # 邮件通知配置
-  notification_email {
-    email1
-    email2
-  }
-  notification_email_from email
-  smtp_server host
-  smtp_connect_timeout num
-
+  # 用于服务有故障时发送邮件报警，可选项，不建议用. 需要系统开启sendmail服务，建议用第三独立监控服务，如用nagios全面监控代替
+  # notification_email {
+  #   270580156@qq.com
+  #   2939499399@qq.com
+  # }
+  # notification_email_from bytedesk@163.com
+  # smtp_server smtp.163.com
+  # smtp_connect_timeout 10000
+  # lvs负载均衡器标识，在一个网络内，它的值应该是唯一的
   lvs_id string
-  router_id string    ## 标识本节点的字条串,通常为hostname
+  # 标识本节点的字条串,通常为hostname
+  router_id string
 }
 
 #VRRP 实例定义块
@@ -72,9 +73,12 @@ vrrp_sync_group string {
 }
 
 vrrp_instance string {
+  # 实例状态，只有MASTER 和 BACKUP两种状态，并且需要全部大写
   state MASTER|BACKUP
   virtual_router_id num
+  # 对外提供服务的网卡接口，即VIP绑定的网卡接口
   interface string
+  # 本机IP地址
   mcast_src_ip @IP
   priority num
   advert_int num
@@ -129,6 +133,9 @@ virtual_server (@IP PORT)|(fwmark num) {
     }
   }
 }
+```
+
+``` bash
 ```
 
 ``` bash

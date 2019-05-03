@@ -166,13 +166,29 @@ listen monitor
   # timeout server 100s
   # timeout connect 100s
   # timeout queue 100s
+  #开启统计
   stats enable
+  #统计页面访问url
   stats uri /stats
+  #监控页面自动刷新时间
   stats refresh 5s
+  #统计页面密码框提示文本
+  # stats realm Haproxy
+  #隐藏统计页面上的haproxy版本信息
   # stats hide-version
   # stats show-node
+  #监控页面的用户和密码, 可设置多个用户名
   # stats auth admin:password
-  # stats uri /haproxy?stats
+  #手工启动/禁用后端服务器, 可通过web管理节点
+  # stats admin if TRUE
+  #设置haproxy错误页面
+  # errorfile 400 /usr/local/haproxy/errorfiles/400.http
+  # errorfile 403 /usr/local/haproxy/errorfiles/403.http
+  # errorfile 408 /usr/local/haproxy/errorfiles/408.http
+  # errorfile 500 /usr/local/haproxy/errorfiles/500.http
+  # errorfile 502 /usr/local/haproxy/errorfiles/502.http
+  # errorfile 503 /usr/local/haproxy/errorfiles/503.http
+  # errorfile 504 /usr/local/haproxy/errorfiles/504.http
 ```
 
 ```bash

@@ -6,6 +6,7 @@ RabbitMQ Cluster是根据Erlang的实现的。必须满足一下几个要求：
 - 所有机器上，的Erlang的Cookie都相同。
 
 ``` bash
+# 集群中所有机器的/etc/hosts文件中必须同时包含集群中所有机器 ip hostname
 # 同步hosts
 vi /etc/hosts
 192.168.0.1 mq-01
@@ -14,6 +15,7 @@ vi /etc/hosts
 ```
 
 ``` bash
+# 将任意一台服务器的~/.erlang.cookie文件同步到其他所有服务器（所有服务器必须一致，文件内容相同）
 # 同步.erlang.cookie
 ```
 

@@ -6,6 +6,19 @@ ActiveMQ 和 RabbitMQ 二选其一
 
 ## 配置
 
+源码编译安装Erlang
+
+``` bash
+# 下载 http://www.erlang.org/downloads
+tar -xzvf otp_src_21.2.tar.gz
+cd otp_src_21.2
+sudo apt-get install libncurses5-dev
+./configure && make  
+sudo make install  
+```
+
+安装RabbitMQ
+
 ``` bash
 - 查看最新版本：https://github.com/rabbitmq/rabbitmq-server/releases
 - 注意：下载 rabbitmq-server-generic-unix-***.tar.xz 版本

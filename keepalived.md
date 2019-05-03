@@ -44,7 +44,8 @@ global_defs {
   # lvs负载均衡器标识，在一个网络内，它的值应该是唯一的
   # lvs_id string
   # 标识本节点的字条串,通常为hostname
-  router_id LVS_DEVEL
+  # 此为主服务器配置，从服务器上面需要修改为 BYTEDESK_SLAVE 或其他
+  router_id BYTEDESK_MASTER
   # vrrp_skip_check_adv_addr
   # vrrp_strict
   # vrrp_garp_interval 0
@@ -74,9 +75,9 @@ vrrp_instance VI_1 {
   # 本机IP地址, MASTER服务器IP,从服务器写从服务器的IP
   # mcast_src_ip @IP
   # 节点优先级，取值范围0～254，MASTER要比BACKUP高
-  #主备机取不同的优先级，主机要大。从服务器上改为120
+  #主备机取不同的优先级，主机要大。从服务器上改为50
   #用来选举master的，要成为master，那么这个选项的值最好高于其他机器50个点。此时，从服务器要低于100；
-  priority 150
+  priority 100
   #VRRP Multicast广播周期秒数
   # MASTER与BACKUP节点间同步检查的时间间隔，单位为秒
   advert_int 1
@@ -96,7 +97,7 @@ vrrp_instance VI_1 {
   track_script {
     chk_haproxy
   }
-   #VIP 漂移地址 即集群IP地址
+   #VIP 漂移地址 即集群IP地址, 可以设置多个
   virtual_ipaddress {
     47.98.54.86
   }
@@ -244,3 +245,4 @@ killall keepalived
 
 - [KeepAlived](https://www.keepalived.org/)
 - [Linux下Keepalived安装与配置](https://blog.csdn.net/bbwangj/article/details/80346428)
+- [RabbitMQ负载均衡（3）——Keepalived+HAProxy实现高可用的负载均衡](https://blog.csdn.net/u013256816/article/details/77171017)

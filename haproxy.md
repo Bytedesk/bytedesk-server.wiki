@@ -207,3 +207,4 @@ ps -aux|grep haproxy
 ## 参考
 
 - [HAProxy](http://www.haproxy.org/)
+- [RabbitMQ负载均衡（2）——HAProxy](https://blog.csdn.net/u013256816/article/details/77150922)

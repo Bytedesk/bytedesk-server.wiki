@@ -1,5 +1,92 @@
 # HAProxy
 
+## 安装
+
+- [下载](http://www.haproxy.org/#down)
+
+``` bash
+tar -xzvf haproxy-1.9.7.tar.gz
+
+```
+
+## 配置
+
+``` bash
+#全局配置
+global
+  #日志输出配置，所有日志都记录在本机，通过local0输出
+  log 127.0.0.1 local0 info
+  #最大连接数
+  maxconn 4096
+  #改变当前的工作目录
+  chroot /opt/haproxy-1.9.7
+  #以守护进程方式运行haproxy #debug #quiet
+  daemon
+  #debug
+  #当前进程pid文件
+  pidfile /opt/haproxy-1.9.7/haproxy.pid
+  user haproxy
+  group haproxy
+
+#默认配置
+defaults
+  #应用全局的日志配置
+  log global
+  #默认的模式mode{tcp|http|health}
+  #tcp是4层，http是7层，health只返回OK
+  mode tcp
+  #日志类别tcplog
+  option tcplog
+  #不记录健康检查日志信息
+  option dontlognull
+  #3次失败则认为服务不可用
+  retries 3
+  #每个进程可用的最大连接数
+  maxconn 2000
+  #连接超时
+  timeout connect 5s
+  #客户端超时
+  timeout client 120s
+  #服务端超时
+  timeout server 120s
+
+#绑定配置
+listen rabbitmq_cluster 5671
+  #配置TCP模式
+  mode tcp
+  #简单的轮询
+  balance roundrobin
+  #RabbitMQ集群节点配置
+  # server <name>：定义RabbitMQ服务的内部标示，注意这里的“rmq_node”是指包含有含义的字符串名称，不是指RabbitMQ的节点名称。
+  # <ip>:<port>：定义RabbitMQ服务的连接的IP地址和端口号。
+  # check inter <value>：定义了每隔多少毫秒检查RabbitMQ服务是否可用。
+  # rise <value>：定义了RabbitMQ服务在发生故障之后，需要多少次健康检查才能被再次确认可用。
+  # fall <value>：定义需要经历多少次失败的健康检查之后，HAProxy才会停止使用此RabbitMQ服务。
+  # weight <value>：定义了当前RabbitMQ服务的权重。
+  server rmq_node1 192.168.0.1:5672 check inter 5000 rise 2 fall 3 weight 1
+  server rmq_node2 192.168.0.2:5672 check inter 5000 rise 2 fall 3 weight 1
+  server rmq_node3 192.168.0.3:5672 check inter 5000 rise 2 fall 3 weight 1
+
+#haproxy监控页面地址
+listen monitor :8100
+  mode http
+  option httplog
+  # maxconn 10
+  # timeout client 100s
+  # timeout server 100s
+  # timeout connect 100s
+  # timeout queue 100s
+  stats enable
+  stats uri /stats
+  stats refresh 5s
+  # stats hide-version
+  # stats show-node
+  # stats auth admin:password
+  # stats uri /haproxy?stats
+```
+
+## 高可用
+
 ## 参考
 
 - [HAProxy](http://www.haproxy.org/)

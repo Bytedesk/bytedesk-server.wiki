@@ -7,11 +7,11 @@ RabbitMQ Cluster是根据Erlang的实现的。必须满足一下几个要求：
 
 ``` bash
 # 集群中所有机器的/etc/hosts文件中必须同时包含集群中所有机器 ip hostname
-# 同步hosts
+# 同步hosts, hostname可以自行修改
 vi /etc/hosts
-192.168.0.1 mq-01
-192.168.0.2 mq-02
-192.168.0.3 mq-03
+192.168.0.1 mq-master
+192.168.0.2 mq-slave-01
+192.168.0.3 mq-slave-02
 ```
 
 ``` bash
@@ -21,24 +21,32 @@ vi /etc/hosts
 
 ``` bash
 # 192.168.0.1
-./bin/rabbitmq-server -detached #让当前rabbitmq-server的进程后台运行。
-./bin/rabbitmqctl cluster_status          #获得集群配置信息。
+# 让当前rabbitmq-server的进程后台运行
+./sbin/rabbitmq-server -detached
+# # 启动集群
+# ./sbin/rabbitmqctl start_app
+ # 获得集群配置信息
+./sbin/rabbitmqctl cluster_status
 ```
 
 ``` bash
 # 192.168.0.2 && 192.168.0.3
-./bin/rabbitmqctl stop_app  #停止rabbitmq运行
-./bin/rabbitmqctl join_cluster --ram rabbit@mq-01  #加入到rabbit节点中，使用内存模式。
-./bin/rabbitmqctl cluster_status  #查看状态
-./bin/rabbitmqctl start_app  #启动rabbitmq
-./bin/rabbitmqctl cluster_status  #查看状态
+./sbin/rabbitmq-server –detached
+# ./sbin/rabbitmqctl start_app
+./sbin/rabbitmqctl stop_app  #停止rabbitmq运行
+./sbin/rabbitmqctl join_cluster --ram rabbit@mq-master  #加入到rabbit节点中，使用内存模式。
+./sbin/rabbitmqctl start_app  #启动rabbitmq
+./sbin/rabbitmqctl cluster_status  #查看状态
 ```
 
 ``` bash
+# 在所有三台机器运行
+# ["^"匹配所有]
+./sbin/rabbitmqctl set_policy ha-all "^" '{"ha-mode":"all"}'
 ```
 
-``` bash
-```
+<!-- ``` bash
+``` -->
 
 ## 参考
 

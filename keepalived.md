@@ -27,10 +27,12 @@ cp /usr/local/keepalived/etc/keepalived/keepalived.conf /etc/keepalived/keepaliv
 
 ## 配置
 
-一个功能比较完整的常用的keepalived配置文件，主要包含三块：全局定义块、VRRP实例定义块和虚拟服务器定义块。全局定义块是必须的，如果keepalived只用来做HA，虚拟服务器是可选的。
+![架构图](./img/keepalived.png)
+
+在两台机器上，分别配置主备。
+Keepalived MASTER 配置文件
 
 ``` bash
-! Configuration File for keepalived
 #全局定义块
 global_defs {
   # 用于服务有故障时发送邮件报警，可选项，不建议用. 需要系统开启sendmail服务，建议用第三独立监控服务，如用nagios全面监控代替
@@ -102,92 +104,52 @@ vrrp_instance VI_1 {
     47.98.54.86
   }
 }
-
-#VRRP 实例定义块
-# vrrp_sync_group string {
-#   group {
-#     string
-#     string
-#   }
-# }
-
-#虚拟服务器定义块
-# virtual_server 192.168.200.100 443 {
-  # # 健康检查时间间隔，单位：秒
-  # delay_loop 6
-  # # 负载均衡调度算法，互联网应用常用方式为wlc或rr
-  # # lb_algo rr|wrr|lc|wlc|sh|dh|lblc
-  # lb_algo rr
-  # # 负载均衡转发规则。包括DR、NAT、TUN 3种，一般使用路由（DR）转发规则
-  # # lb_kind NAT|DR|TUN
-  # lb_kind NAT
-  # # http服务会话保持时间，单位：秒
-  # persistence_timeout 30
-  # # 转发协议，分为TCP和UDP两种
-  # # protocol TCP|UDP
-  # protocol TCP
-  # # 真实服务器IP和端口，可以定义多个
-  # real_server 192.168.200.4 1358 {
-  #   # 负载权重，值越大，转发的优先级越高
-  #   weight 1
-  #   # 服务停止后执行的脚本
-  #   # notify_down /path/script.sh
-  #   # 服务有效性检测
-  #   TCP_CHECK {
-  #     # 服务连接端口
-  #     connect_port num
-  #     # 服务连接超时时长，单位：秒
-  #     connect_timeout num
-  #     # 服务连接失败重试次数
-  #     # nb_get_retry
-  #     # 重试连接间隔，单位：秒
-  #     # delay_before_retry
-  #   }
-  # }
-
-  # real_server 192.168.200.5 1358 {
-  #   weight 1
-  #   HTTP_GET {
-  #     url {
-  #       path /testurl/test.jsp
-  #       digest 640205b7b0fc66c1ea91c463fac6334d
-  #     }
-  #     url {
-  #       path /testurl2/test.jsp
-  #       digest 640205b7b0fc66c1ea91c463fac6334d
-  #     }
-  #     url {
-  #       path /testurl3/test.jsp
-  #       digest 640205b7b0fc66c1ea91c463fac6334d
-  #     }
-  #     connect_timeout 3
-  #     retry 3
-  #     delay_before_retry 3
-  #   }
-  # }
-
-  # real_server @IP PORT {
-  #   weight num
-  #   MISC_CHECK {
-  #       misc_path /path_to_script/script.sh(or misc_path “/path_to_script/script.sh <arg_list>”)
-  #   }
-  # }
-
-  # real_server @IP PORT {
-  #   weight num
-  #   HTTP_GET|SSL_GET {
-  #     url {
-  #         # You can add multiple url block path alphanum
-  #         digest alphanum
-  #     }
-  #     connect_port num
-  #     connect_timeout num
-  #     nb_get_retry num
-  #     delay_before_retry num
-  #   }
-  # }
-# }
 ```
+
+Keepalived BACKUP 配置文件
+
+``` bash
+#全局定义块
+global_defs {
+  router_id BYTEDESK_BACKUP
+}
+
+#Haproxy服务启动, 监测haproxy进程状态，健康检查，每2秒执行一次
+vrrp_script chk_haproxy {
+  #监控haproxy进程的脚本, 根据自己的实际路径放置
+  script "/etc/keepalived/check_haproxy.sh"
+  #每两秒进行一次
+  interval 2
+  #如果script中的指令执行失败，vrrp_instance的优先级会减少4个点
+  weight -4
+}
+
+vrrp_instance VI_1 {
+  state BACKUP
+  #主备机必须相同
+  virtual_router_id 51
+  interface eth0
+  priority 50
+  advert_int 1
+  #认证区域
+  authentication {
+    #VRRP认证方式, 推荐使用PASS（密码只识别前8位）
+    auth_type PASS
+    #VRRP口令 主备机密码必须相同
+    auth_pass 12345678
+  }
+  #调用haproxy进程检测脚本
+  track_script {
+    chk_haproxy
+  }
+   #VIP 漂移地址 即集群IP地址, 可以设置多个
+  virtual_ipaddress {
+    47.98.54.86
+  }
+}
+```
+
+为了防止HAProxy服务挂了，但是Keepalived却还在正常工作而没有切换到Backup上，所以这里需要编写一个脚本来检测HAProxy服务的状态。当HAProxy服务挂掉之后该脚本会自动重启HAProxy的服务，如果不成功则关闭Keepalived服务，如此便可以切换到Backup继续工作。
 
 ``` bash
 # 编辑文件check_haproxy.sh

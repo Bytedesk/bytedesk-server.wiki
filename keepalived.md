@@ -80,9 +80,13 @@ vrrp_instance string {
   interface string
   # 本机IP地址
   mcast_src_ip @IP
+  # 节点优先级，取值范围0～254，MASTER要比BACKUP高
   priority num
+  # MASTER与BACKUP节点间同步检查的时间间隔，单位为秒
   advert_int num
+  # 禁止抢占服务
   nopreempt
+  # 有故障时是否激活邮件通知
   smtp_alert
   lvs_sync_daemon_interface string
   authentication {
@@ -98,17 +102,32 @@ vrrp_instance string {
 
 #虚拟服务器定义块
 virtual_server (@IP PORT)|(fwmark num) {
+  # 健康检查时间间隔，单位：秒
   delay_loop num
+  # 负载均衡调度算法，互联网应用常用方式为wlc或rr
   lb_algo rr|wrr|lc|wlc|sh|dh|lblc
+  # 负载均衡转发规则。包括DR、NAT、TUN 3种，一般使用路由（DR）转发规则
   lb_kind NAT|DR|TUN
+  # http服务会话保持时间，单位：秒
   persistence_timeout num
+  # 转发协议，分为TCP和UDP两种
   protocol TCP|UDP
+  # 真实服务器IP和端口，可以定义多个
   real_server @IP PORT {
+    # 负载权重，值越大，转发的优先级越高
     weight num
+    # 服务停止后执行的脚本
     notify_down /path/script.sh
+    # 服务有效性检测
     TCP_CHECK {
-        connect_port num
-        connect_timeout num
+      # 服务连接端口
+      connect_port num
+      # 服务连接超时时长，单位：秒
+      connect_timeout num
+      # 服务连接失败重试次数
+      # nb_get_retry
+      # 重试连接间隔，单位：秒
+      # delay_before_retry
     }
   }
 
@@ -144,3 +163,4 @@ virtual_server (@IP PORT)|(fwmark num) {
 ## 参考
 
 - [KeepAlived](https://www.keepalived.org/)
+- [Linux下Keepalived安装与配置](https://blog.csdn.net/bbwangj/article/details/80346428)

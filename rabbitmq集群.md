@@ -45,9 +45,6 @@ vi /etc/hosts
 ./sbin/rabbitmqctl set_policy ha-all "^" '{"ha-mode":"all"}'
 ```
 
-<!-- ``` bash
-``` -->
-
 ## 参考
 
 - [Distributed RabbitMQ brokers](https://www.rabbitmq.com/distributed.html)

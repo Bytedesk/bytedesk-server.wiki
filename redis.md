@@ -41,14 +41,14 @@ redis-server
 ## 配置
 
 ``` bash
-# Spring Boot自带缓存
-#spring.cache.type=Simple
-# 禁用缓存
-#spring.cache.type=None
 # redis缓存
 spring.cache.type=Redis
-#
 spring.redis.database=2
+```
+
+单点
+
+``` bash
 # Redis服务器地址
 spring.redis.host=127.0.0.1
 # Redis服务器连接端口
@@ -67,14 +67,12 @@ spring.redis.password=
 #spring.redis.timeout=0
 ```
 
-## 集群
+集群
 
 ``` bash
 #逗号分隔
 spring.redis.cluster.nodes=192.168.0.159:7001,192.168.0.159:7002
 ```
-
-<!-- TODO:如何搭建redis集群 -->
 
 ## 参考
 

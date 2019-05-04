@@ -1,5 +1,7 @@
 # KeepAlived
 
+仅供参考，如果使用阿里云/腾讯云等云服务，建议直接购买其负载均衡服务即可
+
 ## 安装
 
 - [下载](https://www.keepalived.org/download.html)
@@ -99,8 +101,12 @@ vrrp_instance VI_1 {
    #VIP 漂移地址 即集群IP地址, 可以设置多个
   virtual_ipaddress {
     192.168.0.10
-    # 47.98.54.86
+    # 172.16.0.222/16 dev eth0 label eth0:1
   }
+  # unicast_src_ip 172.16.0.224
+  # unicast_peer {
+  #   172.16.0.225
+  # }
 }
 ```
 
@@ -143,8 +149,12 @@ vrrp_instance VI_1 {
    #VIP 漂移地址 即集群IP地址, 可以设置多个
   virtual_ipaddress {
     192.168.0.10
-    # 47.98.54.86
+    # 172.16.0.222/16 dev eth0 label eth0:1
   }
+  # unicast_src_ip 172.16.0.225
+  # unicast_peer {
+  #   172.16.0.224
+  # }
 }
 ```
 
@@ -209,3 +219,4 @@ killall keepalived
 - [KeepAlived](https://www.keepalived.org/)
 - [Linux下Keepalived安装与配置](https://blog.csdn.net/bbwangj/article/details/80346428)
 - [RabbitMQ负载均衡（3）——Keepalived+HAProxy实现高可用的负载均衡](https://blog.csdn.net/u013256816/article/details/77171017)
+- [在阿里云VPC环境中利用keepalived实现主备双机高可用](https://yq.aliyun.com/articles/438705)

@@ -98,7 +98,8 @@ vrrp_instance VI_1 {
   }
    #VIP 漂移地址 即集群IP地址, 可以设置多个
   virtual_ipaddress {
-    47.98.54.86
+    192.168.0.10
+    # 47.98.54.86
   }
 }
 ```
@@ -141,7 +142,8 @@ vrrp_instance VI_1 {
   }
    #VIP 漂移地址 即集群IP地址, 可以设置多个
   virtual_ipaddress {
-    47.98.54.86
+    192.168.0.10
+    # 47.98.54.86
   }
 }
 ```
@@ -161,7 +163,7 @@ if [ $(ps -C haproxy --no-header | wc -l) -eq 0 ]; then
    sleep 3
 
    if [ $(ps -C haproxy --no-header | wc -l) -eq 0 ]; then
-          /etc/init.d/keepalived stop
+      /etc/init.d/keepalived stop
    fi
 fi
 ```
@@ -180,6 +182,8 @@ service keepalived stop
 service keepalived restart
 # 查看Keepalived生成的VIP是否与主服务器绑定
 ip addr
+# 查看log消息:
+tail -f /var/log/messages
 # 停止
 killall keepalived
 ```

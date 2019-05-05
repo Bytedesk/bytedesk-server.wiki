@@ -112,7 +112,7 @@ mysql> START SLAVE;
 mysql> STOP SLAVE;
 ```
 
-## 读写分离
+<!-- ## 读写分离
 
 ``` bash
-```
+``` -->

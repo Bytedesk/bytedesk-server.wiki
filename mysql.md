@@ -31,7 +31,15 @@ GRANT ALL PRIVILEGES ON  *.*  TO  'root'@'%' IDENTIFIED BY 'C8aJEVCCvSA1VFi8' WI
 
 * 创建数据库，可自定义数据库名，编码选择：utf8mb4_unicode_cli，例如：
 ![create_database](./img/create_database.png)
-* 初始化数据库, 导入sql文件：[bytedesk_20190329.sql](https://github.com/Bytedesk/bytedesk-server/blob/master/mysql/bytedesk_20190329.sql)
+* 初始化数据库, 导入sql文件：[bytedesk_20190701.sql](https://github.com/Bytedesk/bytedesk-server/blob/master/mysql/bytedesk_20190701.sql)
+
+默认管理员账号:
+
+```bash
+企业号：vip
+用户名：admin@test.com
+密码：654321
+```
 
 命令行创建
 

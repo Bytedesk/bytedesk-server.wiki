@@ -29,29 +29,53 @@ Version 2.0, 2019-06-19
 
 == 基础篇
 
-netty
+=== netty
 
-mqtt
+=== mqtt
 
-websocket/stomp
+=== websocket
 
-protobuf
+stomp
 
-== 安全篇
+sockjs
 
-https/ssl
+=== protobuf
 
-signal
 
 == 实战篇
 
-android
+=== server
 
-ios
+=== android
 
-web/h5
+=== ios
 
-小程序
+=== web/h5
+
+=== 小程序
+
+
+== 其他
+
+=== 安全篇
+
+- https/ssl
+
+- 传输协议
+
+* 文本传输
+* 二进制
+* protobuf
+* 加密
+* 端到端
+
+=== 压力测试
+
+=== 总体架构
+
+
+
+
 
 
 
